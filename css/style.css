@@ -356,6 +356,12 @@ header {
   padding: 80px 0;
 }
 
+.recommend > .inner-wide {
+  display: block; /* 제목과 카드가 수직으로 쌓이도록 */
+  max-width: 1200px; /* 기존 1400px -> 1200px */
+  margin: 0 auto;
+}
+
 .inner-wide {
   width: 1400px;
   margin: 0 auto;
@@ -364,18 +370,39 @@ header {
 .sec-title {
   font-size: 32px;
   font-weight: 700;
-  margin-bottom: 40px;
-  text-align: left;
+  margin-bottom: 30px; /* ← 이게 핵심 */
 }
 
 .sec-title span {
   color: #ff6b00; /* '인기'만 주황색 */
 }
 
-.trip-list {
-  display: flex; /* 가로 정렬 활성화 */
-  justify-content: space-between; /* 양 끝 정렬 */
-  gap: 30px; /* 카드 사이 간격 */
+.recommend .trip-list {
+  display: flex;
+  gap: 30px; /* 카드 사이 간격 유지 */
+}
+
+.trip-card {
+  width: 100%;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+  color: #2b3991;
+}
+
+.swiper-pagination {
+  margin-top: 20px;
+  position: relative;
+}
+
+.swiper-pagination-bullet {
+  background: #ccc;
+  opacity: 1;
+}
+
+.swiper-pagination-bullet-active {
+  background: #2b3991;
 }
 
 .trip-card {
@@ -429,8 +456,10 @@ header {
   padding: 40px 0;
 }
 .event-banners .inner-wide {
+  max-width: 1200px; /* 기존 1400px -> 1200px */
+  margin: 0 auto;
   display: flex;
-  gap: 20px;
+  gap: 20px; /* 배너 사이 간격 유지 */
 }
 .banner-box {
   flex: 1;
@@ -439,6 +468,10 @@ header {
   overflow: hidden;
   position: relative;
   cursor: pointer;
+
+  display: flex;
+  justify-content: center; /* 가로 중앙 */
+  align-items: center; /* 세로 중앙 */
 }
 .banner-box img {
   width: 100%;

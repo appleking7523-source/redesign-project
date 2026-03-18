@@ -140,54 +140,60 @@
       <div class="inner-wide">
         <h3 class="sec-title">추천 <span>인기</span> 여행지</h3>
 
-        <div class="trip-list">
-          <div class="trip-card">
-            <div class="img-box">
-              <img src="assets/images/trip1.jpg" alt="" />
-              <div class="img-overlay"></div>
-              <p class="img-txt">
-                가장 빠르게 만나는 동해의 파도<br /><strong
-                  >푸른 바다가 부를 때, 강릉</strong
-                >
-              </p>
+        <div class="trip-list swiper">
+          <div class="swiper-wrapper">
+            <!-- 1 -->
+            <div class="trip-card swiper-slide">
+              <div class="img-box">
+                <img src="assets/images/trip1.jpg" alt="" />
+                <p>
+                  가장 빠르게 만나는 동해의 파도<br />
+                  <strong>푸른 바다가 부를 때, 강릉</strong>
+                </p>
+              </div>
+              <div class="info-box">
+                <span class="route">서울 - 강릉</span>
+                <strong class="price">KRW 15,200 ~</strong>
+              </div>
             </div>
-            <div class="info-box">
-              <span class="route">서울 - 강릉</span>
-              <strong class="price">KRW 15,200 ~</strong>
+
+            <!-- 2 -->
+            <div class="trip-card swiper-slide">
+              <div class="img-box">
+                <img src="assets/images/trip2.jpg" alt="" />
+                <p>
+                  가장 빠르게 만나는 천년의 역사<br />
+                  <strong>푸른 바다가 부를 때, 경주</strong>
+                </p>
+              </div>
+              <div class="info-box">
+                <span class="route">서울 - 경주</span>
+                <strong class="price">KRW 20,600 ~</strong>
+              </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="trip-card swiper-slide">
+              <div class="img-box">
+                <img src="assets/images/trip3.jpg" alt="" />
+                <p>
+                  가장 빠르게 만나는 한옥의 정취<br />
+                  <strong>전통이 숨 쉬는 곳, 전주</strong>
+                </p>
+              </div>
+              <div class="info-box">
+                <span class="route">서울 - 전주</span>
+                <strong class="price">KRW 13,800 ~</strong>
+              </div>
             </div>
           </div>
 
-          <div class="trip-card">
-            <div class="img-box">
-              <img src="assets/images/trip2.jpg" alt="" />
-              <div class="img-overlay"></div>
-              <p class="img-txt">
-                가장 빠르게 만나는 천년의 역사<br /><strong
-                  >푸른 바다가 부를 때, 경주</strong
-                >
-              </p>
-            </div>
-            <div class="info-box">
-              <span class="route">서울 - 경주</span>
-              <strong class="price">KRW 20,600 ~</strong>
-            </div>
-          </div>
+          <!-- 버튼 -->
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
 
-          <div class="trip-card">
-            <div class="img-box">
-              <img src="assets/images/trip3.jpg" alt="" />
-              <div class="img-overlay"></div>
-              <p class="img-txt">
-                가장 빠르게 만나는 한옥의 정취<br /><strong
-                  >전통이 숨 쉬는 곳, 전주</strong
-                >
-              </p>
-            </div>
-            <div class="info-box">
-              <span class="route">서울 - 전주</span>
-              <strong class="price">KRW 13,800 ~</strong>
-            </div>
-          </div>
+          <!-- 하단 점 -->
+          <div class="swiper-pagination"></div>
         </div>
       </div>
     </section>
@@ -268,5 +274,23 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+    <script>
+      const swiper = new Swiper(".trip-list", {
+        slidesPerView: 3,
+        spaceBetween: 30,
+        loop: true,
+
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+
+        pagination: {
+          el: ".swiper-pagination",
+          clickable: true,
+        },
+      });
+    </script>
   </body>
 </html>
