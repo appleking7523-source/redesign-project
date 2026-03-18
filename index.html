@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KOBUS 리디자인</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="header-top">
+        <div class="inner">
+          <div class="top-menu">
+            <a href="#">로그인 · 회원가입</a>
+            <a href="#"
+              ><img src="assets/images/globe.svg" alt="" /> 한국어/KRW</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="header-bottom">
+        <div class="inner">
+          <h1 class="logo">
+            <a href="#"><img src="assets/images/logo.png" alt="KOBUS" /></a>
+          </h1>
+          <nav class="menu">
+            <ul>
+              <li><a href="#">예매 서비스</a></li>
+              <li><a href="#">운행 정보</a></li>
+              <li><a href="#">정기권·패스</a></li>
+              <li><a href="#">고객지원</a></li>
+            </ul>
+          </nav>
+          <div class="icons">
+            <a href="#"><img src="assets/icons/search.svg" alt="검색" /></a>
+            <a href="#"><img src="assets/icons/user.svg" alt="마이페이지" /></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="main-visual">
+      <div class="inner">
+        <div class="text-box">
+          <h2>
+            즐거운 여행의 시작과 끝,<br />프리미엄 <span>버스</span>와 함께!
+          </h2>
+          <p>차별화 된 비즈니스로 2026년 <span>새해</span> 즐거운 예매하세요</p>
+        </div>
+
+        <div class="booking-container">
+          <ul class="booking-tabs">
+            <li class="active">
+              <img src="assets/icons/bus-white.svg" alt="" /> 예매하기
+            </li>
+            <li>
+              <img src="assets/icons/search-gray.svg" alt="" /> 예매 확인/취소
+            </li>
+            <li>
+              <img src="assets/icons/ticket-gray.svg" alt="" /> 체크인/탑승권
+            </li>
+          </ul>
+
+          <div class="booking-content">
+            <div class="trip-type">
+              <button class="active">✓ 왕복</button>
+              <button>편도</button>
+            </div>
+
+            <div class="booking-row top">
+              <div class="input-item">
+                <span class="label">출발지 선택</span>
+                <img src="assets/icons/arrow-down.svg" class="arrow" />
+              </div>
+              <div class="swap-icon">⇄</div>
+              <div class="input-item">
+                <span class="label">도착지 선택</span>
+                <img src="assets/icons/arrow-down.svg" class="arrow" />
+              </div>
+              <div class="input-item date">
+                <span class="label"
+                  ><img src="assets/icons/calendar.svg" /> 가는날 ~ 오는날</span
+                >
+                <img src="assets/icons/arrow-down.svg" class="arrow" />
+              </div>
+            </div>
+
+            <div class="booking-row bottom">
+              <div class="input-item">
+                <span class="label"
+                  ><img src="assets/icons/user-blue.svg" /> 성인 1</span
+                >
+                <img src="assets/icons/arrow-down.svg" class="arrow" />
+              </div>
+              <div class="promo-box">
+                <input
+                  type="text"
+                  placeholder="프로모션 코드를 입력해 주세요"
+                />
+                <img src="assets/icons/info.svg" class="info" />
+              </div>
+              <button class="btn-main-submit">예매하기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-menu">
+      <div class="inner-wide">
+        <div class="quick-card">
+          <img src="assets/images/card1.jpg" alt="" />
+          <div class="overlay"></div>
+          <p>프리패스 여행권 구매</p>
+        </div>
+        <div class="quick-card">
+          <img src="assets/images/card2.jpg" alt="" />
+          <div class="overlay"></div>
+          <p>정기권 구매</p>
+        </div>
+        <div class="quick-card">
+          <img src="assets/images/card3.jpg" alt="" />
+          <div class="overlay"></div>
+          <p>도착시간 안내</p>
+        </div>
+        <div class="quick-card">
+          <img src="assets/images/card4.jpg" alt="" />
+          <div class="overlay"></div>
+          <p>시간표 조회</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="recommend">
+      <div class="inner-wide">
+        <h3 class="sec-title">추천 <span>인기</span> 여행지</h3>
+
+        <div class="trip-list">
+          <div class="trip-card">
+            <div class="img-box">
+              <img src="assets/images/trip1.jpg" alt="" />
+              <div class="img-overlay"></div>
+              <p class="img-txt">
+                가장 빠르게 만나는 동해의 파도<br /><strong
+                  >푸른 바다가 부를 때, 강릉</strong
+                >
+              </p>
+            </div>
+            <div class="info-box">
+              <span class="route">서울 - 강릉</span>
+              <strong class="price">KRW 15,200 ~</strong>
+            </div>
+          </div>
+
+          <div class="trip-card">
+            <div class="img-box">
+              <img src="assets/images/trip2.jpg" alt="" />
+              <div class="img-overlay"></div>
+              <p class="img-txt">
+                가장 빠르게 만나는 천년의 역사<br /><strong
+                  >푸른 바다가 부를 때, 경주</strong
+                >
+              </p>
+            </div>
+            <div class="info-box">
+              <span class="route">서울 - 경주</span>
+              <strong class="price">KRW 20,600 ~</strong>
+            </div>
+          </div>
+
+          <div class="trip-card">
+            <div class="img-box">
+              <img src="assets/images/trip3.jpg" alt="" />
+              <div class="img-overlay"></div>
+              <p class="img-txt">
+                가장 빠르게 만나는 한옥의 정취<br /><strong
+                  >전통이 숨 쉬는 곳, 전주</strong
+                >
+              </p>
+            </div>
+            <div class="info-box">
+              <span class="route">서울 - 전주</span>
+              <strong class="price">KRW 13,800 ~</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="event-banners">
+      <div class="inner-wide">
+        <div class="banner-box orange">
+          <img src="assets/images/banner1.jpg" alt="금호팔도마켓" />
+          <span>금호팔도마켓</span>
+        </div>
+        <div class="banner-box teal">
+          <img src="assets/images/banner2.jpg" alt="런치 기념 이벤트" />
+          <span>런치 기념 이벤트</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-notice">
+      <div class="inner-wide">
+        <div class="info-box-white">
+          <h3>이용안내 <a href="#">더보기 ></a></h3>
+          <div class="info-icons">
+            <div class="icon-item">
+              <img src="assets/icons/reserve.svg" alt="" />
+              <p>예매안내</p>
+            </div>
+            <div class="icon-item">
+              <img src="assets/icons/transfer.svg" alt="" />
+              <p>환승안내</p>
+            </div>
+            <div class="icon-item">
+              <img src="assets/icons/terminal.svg" alt="" />
+              <p>터미널 안내</p>
+            </div>
+          </div>
+        </div>
+        <div class="notice-box-white">
+          <h3>공지사항 <a href="#">더보기 ></a></h3>
+          <ul>
+            <li>
+              <a href="#">[한국 출발 외] 국제선 유류할증료 (2026년 2월)</a>
+            </li>
+            <li><a href="#">보조 배터리 기내 사용 및 충전 금지 안내</a></li>
+            <li><a href="#">홍콩/인천 화물 유류할증료 안내</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="inner-wide">
+        <div class="footer-top">
+          <div class="f-menu">
+            <strong>회사소개</strong>
+            <a href="#">터미널/운영사 소개</a>
+            <a href="#">공지사항</a>
+            <a href="#">채용안내</a>
+          </div>
+          <div class="f-menu">
+            <strong>약관 및 규정</strong>
+            <a href="#" style="color: #2b3991; font-weight: bold"
+              >개인정보 처리방침</a
+            >
+            <a href="#">서비스 이용약관</a>
+            <a href="#">고속버스 운송약관</a>
+          </div>
+          <div class="f-contact">
+            <p>예약센터</p>
+            <strong>1644-9030</strong>
+            <button>[1:1 문의하기]</button>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>서울특별시 서초구 신반포로 194 | 대표자 : 김용성</p>
+          <p>© 2026 KOBUS. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+  </body>
+</html>

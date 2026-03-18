@@ -1,0 +1,560 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap");
+
+/* 1. 기본 초기화 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Noto Sans KR", sans-serif;
+  color: #1a1a1a;
+  line-height: 1.2;
+}
+
+ul,
+li {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+img {
+  vertical-align: middle;
+  border: 0;
+}
+
+/* 2. 공통 레이아웃 (1290px 중앙 정렬) */
+.inner {
+  max-width: 1290px;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* 3. 헤더 전체 (1층 + 2층 합쳐서 100px) */
+header {
+  width: 100%;
+  height: 100px; /* 전체 높이 고정 */
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 1층 (로그인/언어 - 높이 30px) */
+.header-top {
+  width: 100%;
+  height: 30px;
+}
+
+.header-top .inner {
+  justify-content: flex-end;
+}
+
+.header-top .top-menu {
+  display: flex;
+  gap: 20px;
+}
+
+.header-top .top-menu a {
+  font-size: 10.45px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.header-top .top-menu a img {
+  width: 14px;
+  height: 14px;
+}
+
+/* 2층 (메인 메뉴 - 나머지 70px) */
+.header-bottom {
+  width: 100%;
+  flex: 1; /* 남은 70px을 가득 채움 */
+}
+
+.header-bottom .inner {
+  justify-content: space-between;
+}
+
+.header-bottom .logo img {
+  height: 45px; /* 70px 높이에 맞춰 로고 크기 최적화 */
+  width: auto;
+  object-fit: contain;
+}
+
+.header-bottom .menu ul {
+  display: flex;
+  gap: 110px; /* 피그마 아이템 간격 */
+}
+
+.header-bottom .menu ul li a {
+  font-size: 22px; /* 24px에서 높이에 맞춰 살짝 조정 */
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.header-bottom .icons {
+  display: flex;
+  gap: 22px;
+}
+
+.header-bottom .icons img {
+  width: 24px;
+  height: 24px;
+}
+
+/* 4. 히어로 섹션 (배너) */
+.main-visual {
+  position: relative;
+  width: 100%;
+  height: 650px;
+  background: url("../assets/images/main_bg.jpg") no-repeat center/cover;
+}
+
+.main-visual .inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start; /* 가로 정렬을 왼쪽(start)으로 변경 */
+  text-align: left; /* 글자 정렬을 왼쪽으로 변경 */
+  padding-top: 120px; /* 위쪽 여백 */
+}
+
+.main-visual .text-box {
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.main-visual h2 {
+  font-size: 48px;
+  font-weight: 800;
+  color: #1a1a1a; /* 검은색 */
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.main-visual h2 span,
+.main-visual p span {
+  color: #ff6b00;
+  font-weight: 800;
+}
+
+.main-visual p {
+  font-size: 22px;
+  color: #000; /* 부제목도 어두운 회색으로 변경 */
+  font-weight: 500;
+}
+
+/* 예매 박스 전체 컨테이너 */
+.booking-container {
+  position: absolute;
+  bottom: -80px; /* 수치를 조절해서 글자와 박스 사이 간격을 벌리세요 */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1200px;
+  height: 360px;
+  z-index: 10; /* 박스가 위로 올라오게 설정 */
+}
+
+/* 상단 탭 스타일 */
+.booking-tabs {
+  display: flex;
+  height: 60px;
+}
+
+.booking-tabs li {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.6); /* 비활성 탭 반투명 */
+  border-radius: 15px 15px 0 0;
+  cursor: pointer;
+}
+
+.booking-tabs li.active {
+  background: #2b3991;
+  color: #fff;
+}
+
+/* 흰색 메인 컨텐츠 영역 */
+.booking-content {
+  width: 100%;
+  height: 300px; /* 360px - 탭60px */
+  background: #fff;
+  border-radius: 0 15px 15px 15px;
+  padding: 30px 45px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 왕복/편도 버튼 */
+.trip-type {
+  display: flex;
+  gap: 10px;
+}
+
+.trip-type button {
+  width: 100px;
+  height: 40px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: #fff;
+  color: #999;
+  font-weight: 600;
+}
+
+.trip-type button.active {
+  border-color: #2b3991;
+  color: #2b3991;
+}
+
+/* 입력 행(Row) 공통 */
+.booking-row {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.input-item {
+  flex: 1;
+  border-bottom: 2px solid #555;
+  padding: 10px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.input-item .label {
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swap-icon {
+  font-size: 24px;
+  color: #2b3991;
+  font-weight: bold;
+}
+
+/* 프로모션 입력창 */
+.promo-box {
+  flex: 1;
+  position: relative;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  height: 50px;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+}
+
+.promo-box input {
+  border: none;
+  width: 100%;
+  outline: none;
+}
+
+/* 최종 예매 버튼 */
+.btn-main-submit {
+  flex: 1;
+  height: 55px;
+  background: #2b3991;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quick-menu {
+  width: 100%;
+  /* 포인트: 예매창이 배너 밑으로 80px 내려와 있으므로, 
+     카드 섹션 상단 여백을 줄여서 예매창 바로 아래에 붙입니다. */
+  padding-top: 100px;
+  padding-bottom: 60px;
+  background-color: #fff;
+}
+
+.inner-wide {
+  width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between; /* 카드 4개를 1400px 안에 꽉 채움 */
+}
+
+.quick-menu .inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px; /* 카드 사이 간격 */
+}
+
+.quick-card {
+  /* 요청하신 정확한 수치 */
+  width: 340px;
+  height: 315px;
+
+  position: relative;
+  border-radius: 20px; /* 피그마의 둥근 모서리 */
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.quick-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 마우스 올리면 이미지 살짝 커짐 */
+.quick-card:hover img {
+  transform: scale(1.1);
+}
+
+/* 글씨가 잘 보이게 어두운 필터 입히기 */
+.quick-card .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* 글자가 잘 보이도록 어두운 그라데이션 추가 */
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.quick-card p {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  text-align: center;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  z-index: 2;
+  letter-spacing: -0.5px;
+}
+
+.recommend {
+  width: 100%;
+  padding: 80px 0;
+}
+
+.inner-wide {
+  width: 1400px;
+  margin: 0 auto;
+}
+
+.sec-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  text-align: left;
+}
+
+.sec-title span {
+  color: #ff6b00; /* '인기'만 주황색 */
+}
+
+.trip-list {
+  display: flex; /* 가로 정렬 활성화 */
+  justify-content: space-between; /* 양 끝 정렬 */
+  gap: 30px; /* 카드 사이 간격 */
+}
+
+.trip-card {
+  flex: 1; /* 3개가 동일한 너비를 가짐 */
+  min-width: 0; /* 박스 깨짐 방지 */
+}
+
+.trip-card .img-box {
+  width: 100%;
+  height: 280px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.trip-card .img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 이미지 비율 유지하며 꽉 채움 */
+}
+
+.trip-card .img-box p {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.trip-card .img-box p strong {
+  display: block;
+  font-size: 20px;
+  margin-top: 5px;
+}
+
+.trip-card .txt-box span {
+  font-size: 16px;
+  color: #666;
+}
+
+.trip-card .txt-box strong {
+  display: block;
+  font-size: 22px;
+  color: #2b3991; /* 가격은 파란색 */
+  margin-top: 8px;
+}
+
+/* 이벤트 배너 */
+.event-banners {
+  padding: 40px 0;
+}
+.event-banners .inner-wide {
+  display: flex;
+  gap: 20px;
+}
+.banner-box {
+  flex: 1;
+  height: 100px;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+.banner-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.banner-box span {
+  position: absolute;
+  left: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+/* 이용안내 & 공지사항 */
+.info-notice {
+  padding: 60px 0;
+  background: #f9f9f9;
+}
+.info-notice .inner-wide {
+  display: flex;
+  gap: 30px;
+}
+.info-box-white,
+.notice-box-white {
+  flex: 1;
+  background: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid #eee;
+  height: 250px;
+}
+.info-notice h3 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 20px;
+  margin-bottom: 30px;
+}
+.info-notice h3 a {
+  font-size: 14px;
+  color: #999;
+}
+.info-icons {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+}
+.info-icons img {
+  width: 50px;
+  margin-bottom: 10px;
+}
+
+.notice-box-white ul li {
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f1f1;
+  font-size: 15px;
+}
+
+/* 푸터 */
+footer {
+  padding: 60px 0;
+  border-top: 1px solid #eee;
+  background: #fff;
+}
+.footer-top {
+  display: flex;
+  justify-content: flex-start;
+  gap: 100px;
+  margin-bottom: 40px;
+}
+.f-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.f-menu strong {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+.f-menu a {
+  font-size: 14px;
+  color: #666;
+}
+.f-contact strong {
+  font-size: 32px;
+  color: #2b3991;
+  display: block;
+  margin: 5px 0;
+}
+.f-contact button {
+  background: #7a82b8;
+  color: #fff;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 5px;
+}
+.footer-bottom {
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+  font-size: 13px;
+  color: #999;
+}
+
+/* 추천 여행지 텍스트 정렬 수정 */
+.trip-card .info-box {
+  padding: 15px 5px;
+}
+.trip-card .info-box .route {
+  font-size: 14px;
+  color: #666;
+}
+.trip-card .info-box .price {
+  display: block;
+  font-size: 20px;
+  color: #2b3991;
+  margin-top: 5px;
+}
