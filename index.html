@@ -9,6 +9,7 @@
       href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
     />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="js/script.js" />
   </head>
   <body>
     <header>
@@ -67,44 +68,93 @@
           </ul>
 
           <div class="booking-content">
-            <div class="trip-type">
-              <button class="active">✓ 왕복</button>
-              <button>편도</button>
+            <div class="trip-type" id="trip-type-handler">
+              <button class="active" data-type="round">✓ 왕복</button>
+              <button data-type="single">편도</button>
             </div>
 
             <div class="booking-row top">
-              <div class="input-item">
-                <span class="label">출발지 선택</span>
+              <div class="input-item" id="start-btn">
+                <span class="label" id="start-label">출발지 선택</span>
                 <img src="assets/icons/arrow-down.svg" class="arrow" />
+                <ul class="dropdown" id="start-list">
+                  <li>서울경부</li>
+                  <li>동서울</li>
+                  <li>대전복합</li>
+                  <li>대구한진</li>
+                  <li>부산</li>
+                </ul>
               </div>
-              <div class="swap-icon">⇄</div>
-              <div class="input-item">
-                <span class="label">도착지 선택</span>
+
+              <div class="swap-icon" id="swap-btn" style="cursor: pointer">
+                ⇄
+              </div>
+
+              <div class="input-item" id="end-btn">
+                <span class="label" id="end-label">도착지 선택</span>
                 <img src="assets/icons/arrow-down.svg" class="arrow" />
+                <ul class="dropdown" id="end-list">
+                  <li>서울경부</li>
+                  <li>동서울</li>
+                  <li>대전복합</li>
+                  <li>대구한진</li>
+                  <li>부산</li>
+                </ul>
               </div>
+
               <div class="input-item date">
-                <span class="label"
-                  ><img src="assets/icons/calendar.svg" /> 가는날 ~ 오는날</span
-                >
+                <span class="label">
+                  <img src="assets/icons/calendar.svg" />
+                  <input
+                    type="text"
+                    id="date-range"
+                    placeholder="가는날 ~ 오는날"
+                    readonly
+                    style="
+                      border: none;
+                      outline: none;
+                      font-size: 18px;
+                      font-weight: 700;
+                      cursor: pointer;
+                      width: 100%;
+                    "
+                  />
+                </span>
                 <img src="assets/icons/arrow-down.svg" class="arrow" />
               </div>
             </div>
 
             <div class="booking-row bottom">
-              <div class="input-item">
-                <span class="label"
-                  ><img src="assets/icons/user-blue.svg" /> 성인 1</span
-                >
+              <div class="input-item" id="passenger-btn">
+                <span class="label" id="passenger-label">
+                  <img src="assets/icons/user-blue.svg" /> 성인 1
+                </span>
                 <img src="assets/icons/arrow-down.svg" class="arrow" />
+                <ul class="dropdown" id="passenger-list">
+                  <li>성인 1</li>
+                  <li>성인 2</li>
+                  <li>성인 3</li>
+                  <li>성인 4</li>
+                </ul>
               </div>
+
               <div class="promo-box">
                 <input
                   type="text"
                   placeholder="프로모션 코드를 입력해 주세요"
+                  id="promo-input"
                 />
-                <img src="assets/icons/info.svg" class="info" />
+                <img
+                  src="assets/icons/info.svg"
+                  class="info"
+                  style="cursor: help"
+                  title="쿠폰 번호를 입력하세요"
+                />
               </div>
-              <button class="btn-main-submit">예매하기</button>
+
+              <button class="btn-main-submit" id="submit-booking">
+                예매하기
+              </button>
             </div>
           </div>
         </div>
