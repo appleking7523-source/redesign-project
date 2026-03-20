@@ -1,136 +1,105 @@
-document.addEventListener("DOMContentLoaded", () => {
-  // -----------------------
-  // 변수
-  // -----------------------
-  const startItem = document.querySelector(
-    ".booking-row.top .input-item:nth-child(1)",
-  );
-  const endItem = document.querySelector(
-    ".booking-row.top .input-item:nth-child(3)",
-  );
-  const dateItem = document.querySelector(".input-item.date");
-  const passengerItem = document.querySelector(
-    ".booking-row.bottom .input-item",
-  );
-  const submitBtn = document.querySelector(".btn-main-submit");
-  const tripButtons = document.querySelectorAll(".trip-type button");
-  const cities = ["서울", "부산", "대구", "강릉", "전주"];
+window.addEventListener("load", function () {
+  // 1. 요소 찾기 (순서대로 확실하게 잡기)
+  const items = document.querySelectorAll(".input-item");
+  const startBtn = items[0]; // 출발지
+  const endBtn = items[1]; // 도착지
+  const dateBtn = items[2]; // 가는날
+
+  // 반전 버튼 (HTML에 있는 클래스명에 맞춰 수정하세요. 보통 .btn-swap 또는 .swap 등)
+  const swapBtn =
+    document.querySelector(".btn-swap") || document.querySelector(".swap");
+
+  const cities = ["서울", "부산", "대구", "강릉", "전주", "광주"];
 
   // -----------------------
-  // 드롭다운 생성 함수
+  // [기능 1] 드롭다운 생성 (출발지, 도착지)
   // -----------------------
-  function createDropdown(item, options) {
-    const dropdown = document.createElement("ul");
-    dropdown.classList.add("dropdown");
-    dropdown.style.position = "absolute";
-    dropdown.style.top = "100%";
-    dropdown.style.left = "0";
-    dropdown.style.width = "100%";
-    dropdown.style.background = "#fff";
-    dropdown.style.border = "1px solid #ccc";
-    dropdown.style.boxShadow = "0 2px 5px rgba(0,0,0,0.15)";
-    dropdown.style.zIndex = "100";
-    dropdown.style.display = "none";
-    dropdown.style.maxHeight = "200px";
-    dropdown.style.overflowY = "auto";
+  function makeMenu(target, list) {
+    if (!target) return;
 
-    options.forEach((city) => {
+    let ul = target.querySelector(".dropdown");
+    if (!ul) {
+      ul = document.createElement("ul");
+      ul.className = "dropdown";
+      ul.style.cssText =
+        "display:none; position:absolute; top:100%; left:0; width:100%; background:#fff; border:1px solid #ddd; z-index:9999; list-style:none; padding:0; margin:0; box-shadow:0 5px 15px rgba(0,0,0,0.2); border-radius:8px;";
+      target.appendChild(ul);
+    }
+
+    ul.innerHTML = ""; // 초기화
+    list.forEach((city) => {
       const li = document.createElement("li");
       li.textContent = city;
-      li.style.padding = "5px 10px";
-      li.style.cursor = "pointer";
-      li.addEventListener("click", (e) => {
-        item.querySelector(".label").textContent = city;
-        dropdown.style.display = "none";
+      li.style.cssText =
+        "padding:12px; cursor:pointer; border-bottom:1px solid #eee; color:#333;";
+      li.onclick = function (e) {
         e.stopPropagation();
-      });
-      li.addEventListener("mouseenter", () => (li.style.background = "#eee"));
-      li.addEventListener("mouseleave", () => (li.style.background = "#fff"));
-      dropdown.appendChild(li);
+        const label = target.querySelector(".label");
+        if (label) label.textContent = city;
+        ul.style.display = "none";
+      };
+      ul.appendChild(li);
     });
 
-    item.style.position = "relative"; // 드롭다운 위치 기준
-    item.appendChild(dropdown);
-
-    item.addEventListener("click", (e) => {
+    target.style.position = "relative";
+    target.onclick = function (e) {
       e.stopPropagation();
-      // 다른 드롭다운 닫기
-      document.querySelectorAll(".dropdown").forEach((d) => {
-        if (d !== dropdown) d.style.display = "none";
-      });
-      dropdown.style.display =
-        dropdown.style.display === "block" ? "none" : "block";
-    });
+      const isVisible = ul.style.display === "block";
+      document
+        .querySelectorAll(".dropdown")
+        .forEach((d) => (d.style.display = "none"));
+      ul.style.display = isVisible ? "none" : "block";
+    };
   }
 
-  createDropdown(startItem, cities);
-  createDropdown(endItem, cities);
+  // -----------------------
+  // [기능 2] 출발지/도착지 반전 (⇄)
+  // -----------------------
+  if (swapBtn && startBtn && endBtn) {
+    swapBtn.onclick = function (e) {
+      e.stopPropagation();
+      const startLabel = startBtn.querySelector(".label");
+      const endLabel = endBtn.querySelector(".label");
+      if (startLabel && endLabel) {
+        const temp = startLabel.textContent;
+        startLabel.textContent = endLabel.textContent;
+        endLabel.textContent = temp;
+      }
+    };
+  }
 
   // -----------------------
-  // 날짜 선택
+  // [기능 3] 날짜 선택
   // -----------------------
-  dateItem.style.position = "relative";
-  dateItem.addEventListener("click", (e) => {
-    e.stopPropagation();
-    let dateInput = dateItem.querySelector("input");
-    if (!dateInput) {
-      dateInput = document.createElement("input");
-      dateInput.type = "date";
-      dateInput.style.position = "absolute";
-      dateInput.style.top = "100%";
-      dateInput.style.left = "0";
-      dateInput.style.zIndex = "100";
-      dateItem.appendChild(dateInput);
+  if (dateBtn) {
+    dateBtn.onclick = function (e) {
+      e.stopPropagation();
+      let input = this.querySelector('input[type="date"]');
+      if (!input) {
+        input = document.createElement("input");
+        input.type = "date";
+        input.style.cssText =
+          "position:absolute; top:0; left:0; width:100%; height:100%; opacity:0; cursor:pointer; z-index:10;";
+        this.appendChild(input);
 
-      dateInput.addEventListener("change", () => {
-        dateItem.querySelector(".label").textContent = dateInput.value;
-        dateInput.remove();
-      });
-    }
-    dateInput.click();
-  });
+        input.onchange = function () {
+          const label = dateBtn.querySelector(".label");
+          if (label) label.textContent = this.value;
+        };
+      }
+      if (input.showPicker) input.showPicker();
+      else input.click();
+    };
+  }
 
-  // -----------------------
-  // 외부 클릭 시 드롭다운 닫기
-  // -----------------------
+  // 실행
+  makeMenu(startBtn, cities);
+  makeMenu(endBtn, cities);
+
+  // 화면 클릭 시 닫기
   document.addEventListener("click", () => {
     document
       .querySelectorAll(".dropdown")
       .forEach((d) => (d.style.display = "none"));
-  });
-
-  // -----------------------
-  // 왕복/편도 버튼
-  // -----------------------
-  tripButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      tripButtons.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-    });
-  });
-
-  // -----------------------
-  // 인원 선택 (prompt)
-  // -----------------------
-  passengerItem.addEventListener("click", () => {
-    let num = prompt("성인 인원 입력", "1");
-    if (num) passengerItem.querySelector(".label").textContent = `성인 ${num}`;
-  });
-
-  // -----------------------
-  // 예매 버튼 클릭
-  // -----------------------
-  submitBtn.addEventListener("click", () => {
-    const start = startItem.querySelector(".label").textContent;
-    const end = endItem.querySelector(".label").textContent;
-    const date = dateItem.querySelector(".label").textContent;
-    const tripType =
-      document.querySelector(".trip-type button.active")?.textContent || "편도";
-    const passenger = passengerItem.querySelector(".label").textContent;
-    const promo = document.querySelector(".promo-box input")?.value || "";
-
-    alert(
-      `출발지: ${start}\n도착지: ${end}\n날짜: ${date}\n여행 타입: ${tripType}\n인원: ${passenger}\n프로모션: ${promo}`,
-    );
   });
 });

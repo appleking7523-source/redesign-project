@@ -79,7 +79,7 @@ header {
 }
 
 .header-bottom .inner {
-  justify-content: space-between;
+  position: relative; /* 전체 메뉴가 펼쳐질 기준점 */
 }
 
 .header-bottom .logo img {
@@ -439,16 +439,22 @@ header {
   margin-top: 5px;
 }
 
-.trip-card .txt-box span {
-  font-size: 16px;
-  color: #666;
+.trip-card .info-box {
+  padding: 15px 5px; /* 박스 안쪽 여백 */
 }
 
-.trip-card .txt-box strong {
+.trip-card .info-box .route {
+  font-size: 14px;
+  color: #666; /* 흐린 회색 */
   display: block;
-  font-size: 22px;
-  color: #2b3991; /* 가격은 파란색 */
-  margin-top: 8px;
+  margin-bottom: 5px;
+}
+
+.trip-card .info-box .price {
+  font-size: 20px;
+  color: #2b3991; /* 진한 파란색 */
+  font-weight: 700; /* 굵게 */
+  display: block;
 }
 
 /* 이벤트 배너 */
@@ -672,4 +678,244 @@ footer {
 
 .dropdown li:hover {
   background-color: #eee;
+}
+
+/* 추천 여행지 디자인 수정 (기존 코드 유지하며 덮어쓰기) */
+.trip-card .info-box {
+  padding: 20px !important; /* 여백을 조금 더 시원하게 */
+}
+
+.trip-card .info-box .route {
+  display: block !important;
+  font-size: 14px !important;
+  color: #666 !important;
+  margin-bottom: 8px !important;
+}
+
+.trip-card .info-box .price {
+  display: block !important;
+  font-size: 22px !important;
+  color: #2b3991 !important; /* KOBUS 메인 블루 */
+  font-weight: 800 !important;
+}
+
+/* 드롭다운 메뉴 스타일 (기존에 없던 기능 추가) */
+.input-item {
+  position: relative !important;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.dropdown.show {
+  display: block !important;
+}
+
+.dropdown li:hover {
+  background-color: #f4f6f9;
+  color: #2b3991;
+}
+
+/* 목록 초기 상태 숨김 */
+.input-item .dropdown {
+  display: none;
+}
+/* 클래스가 추가되면 표시 */
+.input-item .dropdown.show {
+  display: block !important;
+}
+
+/* 1. 상위 메뉴(li)에 기준점 설정 */
+.header-bottom .menu > ul > li {
+  position: relative; /* 하위 메뉴의 기준점 */
+  display: flex; /* 내부 요소를 정렬하기 위함 */
+  justify-content: center; /* 글자를 가로 중앙으로 */
+  align-items: center; /* 세로 중앙 */
+}
+
+/* 2. 하위 메뉴 초기 상태 (숨김 & 디자인) */
+.sub-menu {
+  display: none; /* 평소 숨김 */
+  position: absolute;
+  top: 100%; /* 메인 메뉴 바로 아래 */
+  left: 50% !important; /* 무조건 부모 li의 절반 지점부터 시작 */
+  transform: translateX(
+    -50%
+  ) !important; /* 자신의 너비 절반만큼 왼쪽으로 당김 */
+
+  width: auto; /* 너비는 내용에 맞게 */
+  min-width: 150px; /* 너무 좁지 않게 설정 */
+  background: #fff;
+  padding: 10px 0;
+  border-radius: 8px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  border: 1px solid #eee;
+  margin-top: 5px; /* 메인 메뉴와 살짝 띄움 */
+}
+
+/* 3. 호버 시 노출 */
+.header-bottom .menu > ul > li:hover .sub-menu {
+  display: block !important; /* 마우스 올리면 나타남 */
+}
+
+/* 4. 하위 메뉴 내부 스타일 */
+.sub-menu li a {
+  display: block;
+  padding: 12px 15px;
+  font-size: 15px;
+  white-space: nowrap; /* 글자 줄바꿈 방지 */
+  color: #444;
+}
+
+.sub-menu li a:hover {
+  background-color: #f4f6f9;
+  color: #2b3991;
+}
+
+/* 3. 전체가 한꺼번에 뜨게 만드는 마법 */
+.header-bottom:hover .sub-menu {
+  display: block !important;
+}
+
+/* 4. 하위 메뉴 내부 텍스트 정렬 */
+.sub-menu li {
+  width: 100%;
+  text-align: center; /* 글자 중앙 정렬 */
+}
+
+/* 1. 메인 메뉴 전체를 정중앙으로 (세 번째 사진처럼) */
+.header-bottom .menu > ul {
+  display: flex;
+  justify-content: center; /* 메뉴 전체를 화면 중앙으로 */
+  align-items: center;
+  gap: 80px; /* 메뉴 간격 (적절히 조절하세요) */
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* 2. 각 메뉴 항목(li) 설정 */
+.header-bottom .menu > ul > li {
+  position: relative; /* 하위 메뉴의 기준점 */
+  padding: 20px 0; /* 마우스 올리기 편하게 영역 확보 */
+}
+
+/* 3. 하위 메뉴 (초기 상태: 숨김 & 정중앙 정렬) */
+.sub-menu {
+  display: none; /* [핵심] 마우스 안 올리면 절대 안 보임 */
+  position: absolute;
+  top: 100%; /* 메인 메뉴 바로 아래 */
+  left: 50%; /* 부모 li의 50% 지점으로 이동 */
+  transform: translateX(-50%); /* 자신의 너비 절반만큼 왼쪽으로 밀어서 정중앙 */
+
+  background-color: #fff;
+  min-width: 160px;
+  padding: 10px 0;
+  border-radius: 8px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  border: 1px solid #eee;
+}
+
+/* 4. 마우스 올렸을 때만 하위 메뉴 등장 */
+/* 헤더 전체에 올렸을 때 다 뜨게 하고 싶으면 아래 주석을 해제하세요 */
+/* .header-bottom:hover .sub-menu { display: block; } */
+
+/* 지금은 마우스 올린 해당 메뉴만 뜨게 설정되어 있습니다 */
+.header-bottom .menu > ul > li:hover .sub-menu {
+  display: block;
+}
+
+/* 5. 하위 메뉴 내부 정렬 */
+.sub-menu li {
+  width: 100%;
+  list-style: none;
+}
+
+.sub-menu li a {
+  display: block;
+  padding: 12px 15px;
+  text-align: center;
+  font-size: 15px;
+  color: #444;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sub-menu li a:hover {
+  background-color: #f8f9fa;
+  color: #2b3991;
+}
+
+/* 1. 메인 메뉴 바 자체를 정중앙으로 (오리지널 위치 복구) */
+.header-bottom .menu {
+  width: 100%;
+  display: flex;
+  justify-content: center; /* 메뉴 전체를 화면 가운데로 */
+  align-items: center;
+}
+
+.header-bottom .menu > ul {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 80px; /* 메뉴 사이 간격 - 사진 보시고 적당히 조절하세요 */
+}
+
+/* 2. 각 메뉴 글자(li) 설정 */
+.header-bottom .menu > ul > li {
+  position: relative; /* 하위 메뉴가 이 글자를 기준으로 따라다님 */
+  padding: 20px 0;
+}
+
+/* 3. 하위 메뉴 (마우스 올리기 전에는 절대 안 뜸) */
+.sub-menu {
+  display: none !important; /* [강제 숨김] 미리 뜨는 문제 해결 */
+  position: absolute;
+  top: 100%; /* 메인 메뉴 바로 아래 */
+  left: 50% !important; /* 부모 li의 정확히 절반 지점 */
+  transform: translateX(
+    -50%
+  ) !important; /* 자신의 너비만큼 왼쪽으로 밀어서 정중앙 */
+
+  width: auto; /* 내용물 길이에 맞게 */
+  min-width: 150px; /* 너무 좁으면 보기 싫으니 최소 너비 설정 */
+  background: #fff;
+  padding: 10px 0;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border: 1px solid #eee;
+  z-index: 9999; /* 다른 요소에 가려지지 않게 최상단으로 */
+}
+
+/* 4. 마우스 올렸을 때만 나타나게 (전체 노출 버전) */
+.header-bottom:hover .sub-menu {
+  display: block !important;
+}
+
+/* 5. 하위 메뉴 내부 정렬 */
+.sub-menu li {
+  width: 100%;
+  text-align: center;
+}
+
+.sub-menu li a {
+  display: block;
+  padding: 12px 15px;
+  font-size: 15px;
+  color: #333;
+  text-decoration: none;
+  white-space: nowrap; /* 글자 줄바꿈 방지 */
 }

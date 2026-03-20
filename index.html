@@ -31,10 +31,41 @@
           </h1>
           <nav class="menu">
             <ul>
-              <li><a href="#">예매 서비스</a></li>
-              <li><a href="#">운행 정보</a></li>
-              <li><a href="#">정기권·패스</a></li>
-              <li><a href="#">고객지원</a></li>
+              <li>
+                <a href="#">예매 서비스</a>
+                <ul class="sub-menu">
+                  <li><a href="#">예매하기</a></li>
+                  <li><a href="#">예매 확인/취소</a></li>
+                  <li><a href="#">영수증 발행</a></li>
+                </ul>
+              </li>
+
+              <li>
+                <a href="#">운행 정보</a>
+                <ul class="sub-menu">
+                  <li><a href="#">시간표 조회</a></li>
+                  <li><a href="#">도착 시간 안내</a></li>
+                  <li><a href="#">터미널 안내</a></li>
+                </ul>
+              </li>
+
+              <li>
+                <a href="#">정기권·패스</a>
+                <ul class="sub-menu">
+                  <li><a href="#">프리패스 여행권</a></li>
+                  <li><a href="#">정기권 구매</a></li>
+                  <li><a href="#">구매 내역</a></li>
+                </ul>
+              </li>
+
+              <li>
+                <a href="#">고객 지원</a>
+                <ul class="sub-menu">
+                  <li><a href="#">공지사항</a></li>
+                  <li><a href="#">자주 묻는 질문</a></li>
+                  <li><a href="#">유실물 센터</a></li>
+                </ul>
+              </li>
             </ul>
           </nav>
           <div class="icons">
@@ -322,25 +353,6 @@
         </div>
       </div>
     </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
-
-    <script>
-      const swiper = new Swiper(".trip-list", {
-        slidesPerView: 3,
-        spaceBetween: 30,
-        loop: true,
-
-        navigation: {
-          nextEl: ".swiper-button-next",
-          prevEl: ".swiper-button-prev",
-        },
-
-        pagination: {
-          el: ".swiper-pagination",
-          clickable: true,
-        },
-      });
-    </script>
+    <script src="js/script.js"></script>
   </body>
 </html>
